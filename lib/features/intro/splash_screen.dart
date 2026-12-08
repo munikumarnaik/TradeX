@@ -6,8 +6,6 @@ import '../../core/widgets/app_background.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/loop_builder.dart';
 
-/// Brand moment shown on every launch: the mark scales in over pulsing rings,
-/// the wordmark and tagline follow, and a thin loader fills along the bottom.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key, required this.duration});
 

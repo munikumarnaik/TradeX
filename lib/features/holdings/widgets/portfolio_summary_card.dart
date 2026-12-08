@@ -6,9 +6,6 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/animated_money.dart';
 import '../../../domain/holding.dart';
 
-/// Totals at the top of Holdings. The numbers come from [PortfolioSummary],
-/// built from the same valuations the rows use, so the header always equals
-/// the sum of the rows.
 class PortfolioSummaryCard extends StatelessWidget {
   const PortfolioSummaryCard({
     super.key,
@@ -127,7 +124,6 @@ class PortfolioSummaryCard extends StatelessWidget {
   }
 }
 
-/// Stacked bar showing each holding's share of the portfolio.
 class _AllocationBar extends StatelessWidget {
   const _AllocationBar({required this.valuations, required this.total});
 

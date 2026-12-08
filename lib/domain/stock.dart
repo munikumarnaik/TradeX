@@ -9,6 +9,5 @@ class Stock {
   final String symbol;
   final String name;
 
-  /// Previous close / starting price used by the mock feed.
   final Money basePrice;
 }

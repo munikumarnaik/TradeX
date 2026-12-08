@@ -8,7 +8,6 @@ import '../../domain/holding.dart';
 import '../../domain/order.dart';
 import '../market/stock_catalog.dart';
 
-/// Everything persisted for the trading account.
 @immutable
 class PortfolioSnapshot {
   const PortfolioSnapshot({
@@ -20,7 +19,6 @@ class PortfolioSnapshot {
   final Money balance;
   final List<Holding> holdings;
 
-  /// Newest first.
   final List<Order> orders;
 }
 
@@ -30,7 +28,6 @@ class PortfolioRepository {
   static const _key = 'portfolio_v1';
   final SharedPreferences _prefs;
 
-  /// Returns `null` when nothing valid is stored (first run or corruption).
   PortfolioSnapshot? load() {
     final raw = _prefs.getString(_key);
     if (raw == null) return null;

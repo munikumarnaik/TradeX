@@ -39,7 +39,6 @@ class _TradeXAppState extends State<TradeXApp> with WidgetsBindingObserver {
     widget.feed.start();
   }
 
-  /// Don't burn battery generating ticks nobody can see.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {

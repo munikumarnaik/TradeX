@@ -75,8 +75,6 @@ class _HoldingsView extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           sliver: SliverToBoxAdapter(
-            // Only this subtree listens to ticks; the list below does not
-            // rebuild.
             child: ListenableBuilder(
               listenable: vm.quotes,
               builder: (context, _) => PortfolioSummaryCard(
@@ -96,8 +94,6 @@ class _HoldingsView extends StatelessWidget {
   }
 }
 
-/// Rows are absolutely positioned at `index × slot`, so when P&L order
-/// changes each row glides to its new slot instead of snapping.
 class _HoldingsList extends StatelessWidget {
   const _HoldingsList({required this.vm});
 

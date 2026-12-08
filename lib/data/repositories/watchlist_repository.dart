@@ -5,8 +5,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/watchlist.dart';
 import '../market/stock_catalog.dart';
 
-/// Persists watchlists as JSON. Reads are synchronous (the preferences
-/// instance is loaded once at start-up); writes are asynchronous.
 class WatchlistRepository {
   WatchlistRepository(this._prefs);
 
@@ -23,7 +21,6 @@ class WatchlistRepository {
           _sanitised(Watchlist.fromJson(Map<String, Object?>.from(item as Map))),
       ];
     } catch (_) {
-      // Corrupt or incompatible data must never brick the app.
       return _defaults();
     }
   }
@@ -33,12 +30,10 @@ class WatchlistRepository {
         jsonEncode([for (final w in watchlists) w.toJson()]),
       );
 
-  /// Drops unknown symbols and duplicates.
   Watchlist _sanitised(Watchlist w) => w.copyWith(
         symbols: w.symbols.where(StockCatalog.contains).toSet().toList(),
       );
 
-  /// First-run content. Two lists share HDFCBANK on purpose.
   List<Watchlist> _defaults() => const [
         Watchlist(
           id: 'default-favourites',

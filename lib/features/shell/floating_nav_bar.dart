@@ -13,9 +13,6 @@ class NavItemData {
   final String label;
 }
 
-/// Floating glass dock. The selected destination expands into a gradient pill
-/// showing its label; the others collapse to icons. Widths animate together,
-/// so the pill appears to glide between tabs.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,

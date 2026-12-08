@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Round monogram for a stock; the hue is derived from the symbol so every
-/// stock keeps a stable, recognisable colour. Pass [heroTag] to fly the
-/// avatar between a list row and the ticket.
 class SymbolAvatar extends StatelessWidget {
   const SymbolAvatar({
     super.key,

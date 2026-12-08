@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../application/watchlist_controller.dart';
 
-/// Asks for a watchlist name. [submit] returns an error message to show
-/// inline (keeping the dialog open) or `null` on success.
 Future<void> showWatchlistNameDialog(
   BuildContext context, {
   required String title,
@@ -66,7 +64,7 @@ class _NameDialogState extends State<_NameDialog> {
         controller: _controller,
         autofocus: true,
         textCapitalization: TextCapitalization.words,
-        maxLength: WatchlistController.maxNameLength + 6, // validated inline
+        maxLength: WatchlistController.maxNameLength + 6,
         onChanged: (_) => setState(() => _error = null),
         onSubmitted: (_) => _confirm(),
         decoration: InputDecoration(

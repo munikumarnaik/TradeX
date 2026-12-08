@@ -15,7 +15,6 @@ void main() {
       (tester) async {
     SharedPreferences.setMockInitialValues({'onboarding_done_v1': true});
     final prefs = await SharedPreferences.getInstance();
-    // Rate 0 keeps prices fixed so the assertions are deterministic.
     final feed = MarketFeed(stocks: StockCatalog.all, ticksPerSecondPerStock: 0);
 
     await tester.pumpWidget(TradeXApp(
@@ -30,18 +29,15 @@ void main() {
     ));
     await tester.pump(const Duration(milliseconds: 300));
 
-    // Watchlist shows the seeded lists and live rows.
     expect(find.text('Favourites · 5'), findsOneWidget);
     expect(find.text('RELIANCE'), findsOneWidget);
 
-    // Tapping a row opens the ticket pre-filled with that stock.
     await tester.tap(find.text('RELIANCE'));
-    await tester.pump(); // starts the route transition
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Order ticket'), findsOneWidget);
-    expect(find.text('Buy RELIANCE'), findsOneWidget); // disabled CTA
+    expect(find.text('Buy RELIANCE'), findsOneWidget);
 
-    // Invalid quantities are blocked with inline errors.
     final field = find.byType(TextField);
     for (final (input, error) in [
       ('0', 'Quantity must be at least 1'),
@@ -54,7 +50,6 @@ void main() {
       expect(find.textContaining(error), findsOneWidget, reason: input);
     }
 
-    // A valid order enables the button with the projected value.
     await tester.enterText(field, '2');
     await tester.pump();
     final cta = find.text('Buy 2 RELIANCE · ₹5,900.00');
@@ -63,9 +58,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.text('Order executed'), findsOneWidget);
-    expect(find.text('₹9,94,100.00'), findsOneWidget); // wallet after buying
+    expect(find.text('₹9,94,100.00'), findsOneWidget);
 
-    // Holdings now lists the position with matching totals.
     await tester.tap(find.text('View holdings'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
@@ -73,7 +67,6 @@ void main() {
     expect(find.text('2 shares'), findsOneWidget);
     expect(find.text('₹5,900.00'), findsWidgets);
 
-    // Tear down so the feed's timers are cancelled.
     await tester.pumpWidget(const SizedBox());
   });
 }

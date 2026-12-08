@@ -23,8 +23,6 @@ import '../../domain/order.dart';
 import '../../domain/order_validator.dart';
 import 'order_confirmation_screen.dart';
 
-/// Opens the Buy/Sell ticket pre-filled for [symbol]. Pass the same
-/// [heroTag] as the tapped row's avatar for a shared-element transition.
 Future<void> openOrderTicket(
   BuildContext context,
   String symbol, {

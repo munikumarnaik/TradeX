@@ -7,7 +7,6 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/loop_builder.dart';
 import '../../../core/widgets/sparkline.dart';
 
-/// Page 1 – a live chart card orbited by floating ticker chips.
 class LiveMarketIllustration extends StatelessWidget {
   const LiveMarketIllustration({super.key});
 
@@ -107,8 +106,6 @@ class _TickerChip extends StatelessWidget {
   }
 }
 
-/// Page 2 – a miniature order ticket with a pulsing Buy button and a
-/// bobbing confirmation badge.
 class TradeIllustration extends StatelessWidget {
   const TradeIllustration({super.key});
 
@@ -218,7 +215,6 @@ class TradeIllustration extends StatelessWidget {
   }
 }
 
-/// Page 3 – a rotating allocation ring around the virtual-cash balance.
 class PortfolioIllustration extends StatelessWidget {
   const PortfolioIllustration({super.key});
 

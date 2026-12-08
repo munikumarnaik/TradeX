@@ -45,7 +45,6 @@ void main() {
           (stock.basePrice.paise * 1.1).ceil(),
         ));
       }
-      // 200 ticks/s requested; allow generous slack for CI timing.
       expect(feed.measuredTicksPerSecond.value, greaterThan(50));
       feed.dispose();
     });
@@ -59,7 +58,7 @@ void main() {
         PortfolioController(repository: repo, feed: feed);
 
     setUp(() async {
-      feed = MarketFeed(stocks: StockCatalog.all); // not started: prices fixed
+      feed = MarketFeed(stocks: StockCatalog.all);
       repo = PortfolioRepository(await _prefs());
     });
 
@@ -75,9 +74,9 @@ void main() {
 
     test('second buy at a different price updates average cost', () {
       final p = build();
-      p.placeOrder(symbol: 'ITC', side: OrderSide.buy, quantity: 10); // @465
+      p.placeOrder(symbol: 'ITC', side: OrderSide.buy, quantity: 10);
       feed.debugSetPrice('ITC', const Money.rupees(475));
-      p.placeOrder(symbol: 'ITC', side: OrderSide.buy, quantity: 10); // @475
+      p.placeOrder(symbol: 'ITC', side: OrderSide.buy, quantity: 10);
       final h = p.holdingOf('ITC')!;
       expect(h.quantity, 20);
       expect(h.averageCost, const Money.rupees(470));
@@ -144,7 +143,7 @@ void main() {
       final id = c.selected!.id;
       final before = [...c.selected!.symbols];
 
-      c.reorder(id, 0, 3); // move first item before index 3 → lands at index 2
+      c.reorder(id, 0, 3);
       expect(c.selected!.symbols[2], before.first);
 
       final removed = c.selected!.symbols[1];

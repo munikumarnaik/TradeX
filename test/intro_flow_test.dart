@@ -24,11 +24,9 @@ void main() {
       portfolio: PortfolioController(repository: PortfolioRepository(prefs), feed: feed),
     ));
 
-    // Splash.
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Trade smarter. Feel the market.'), findsOneWidget);
 
-    // Onboarding after the splash.
     await tester.pump(const Duration(milliseconds: 2600));
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.text('Markets,'), findsOneWidget);

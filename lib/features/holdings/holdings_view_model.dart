@@ -14,16 +14,9 @@ enum HoldingSortField {
   const HoldingSortField(this.label);
   final String label;
 
-  /// Direction applied the first time a field is chosen.
   bool get defaultAscending => this == symbol;
 }
 
-/// Orders the holdings and publishes portfolio totals.
-///
-/// Price ticks never rebuild the list: each row and the summary listen to
-/// quote notifiers directly. This view model only *re-sorts* – throttled to
-/// [resortInterval] so rows don't jump on every tick – and notifies when the
-/// resulting order (or the set of holdings) actually changed.
 class HoldingsViewModel extends ChangeNotifier {
   HoldingsViewModel(this._portfolio, this._feed) {
     _portfolio.addListener(_onPortfolioChanged);
@@ -37,7 +30,7 @@ class HoldingsViewModel extends ChangeNotifier {
   final MarketFeed _feed;
 
   HoldingSortField _field = HoldingSortField.pnl;
-  bool _ascending = false; // Default: P&L descending.
+  bool _ascending = false;
   List<Holding> _sorted = const [];
   Listenable _quotes = Listenable.merge(const []);
   Timer? _resortTimer;
@@ -45,14 +38,10 @@ class HoldingsViewModel extends ChangeNotifier {
   HoldingSortField get sortField => _field;
   bool get ascending => _ascending;
 
-  /// Holdings in display order.
   List<Holding> get holdings => _sorted;
 
-  /// Fires on every tick of any held stock. Drives the summary header.
   Listenable get quotes => _quotes;
 
-  /// Live valuations in display order; the single source for both the rows'
-  /// numbers and the totals.
   List<HoldingValuation> valuations() => [for (final h in _sorted) _valuation(h)];
 
   PortfolioSummary summary() => PortfolioSummary.of(valuations());
@@ -60,7 +49,6 @@ class HoldingsViewModel extends ChangeNotifier {
   HoldingValuation _valuation(Holding h) =>
       h.valueAt(_feed.latest(h.symbol).price);
 
-  /// Choosing the active field again flips the direction.
   void sortBy(HoldingSortField field) {
     if (field == _field) {
       _ascending = !_ascending;
@@ -84,7 +72,7 @@ class HoldingsViewModel extends ChangeNotifier {
   }
 
   void _onQuote() {
-    if (_field == HoldingSortField.symbol) return; // Price-independent order.
+    if (_field == HoldingSortField.symbol) return;
     _resortTimer ??= Timer(resortInterval, () {
       _resortTimer = null;
       _resort();
@@ -109,7 +97,6 @@ class HoldingsViewModel extends ChangeNotifier {
         HoldingSortField.value => a.currentValue.compareTo(b.currentValue),
         HoldingSortField.symbol => a.symbol.compareTo(b.symbol),
       };
-      // Tie-break on symbol so equal values never flicker between orders.
       final directed = _ascending ? result : -result;
       return directed != 0 ? directed : a.symbol.compareTo(b.symbol);
     });

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// The TradeX mark: a gradient tile with an "X" whose rising stroke ends in
-/// an arrow head.
 class BrandLogo extends StatelessWidget {
   const BrandLogo({super.key, this.size = 72});
 
@@ -63,7 +61,6 @@ class _MarkPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// "Trade" in white followed by a gradient "X".
 class BrandWordmark extends StatelessWidget {
   const BrandWordmark({super.key, this.fontSize = 34});
 

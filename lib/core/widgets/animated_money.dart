@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../formatters.dart';
 import '../money.dart';
 
-/// Money text that rolls smoothly to each new value.
 class AnimatedMoneyText extends StatelessWidget {
   const AnimatedMoneyText({
     super.key,

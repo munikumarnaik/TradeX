@@ -2,7 +2,6 @@ import 'package:intl/intl.dart';
 
 import 'money.dart';
 
-/// Groups digits the Indian way: 1,23,45,678.
 String formatIndianInt(int value) {
   final digits = value.abs().toString();
   final sign = value < 0 ? '-' : '';
@@ -17,7 +16,6 @@ String formatIndianInt(int value) {
 }
 
 extension MoneyFormatting on Money {
-  /// `₹1,23,456.78`. With [signed], positives get an explicit `+`.
   String format({bool signed = false, bool symbol = true}) {
     final abs = paise.abs();
     final sign = paise < 0 ? '-' : (signed && paise > 0 ? '+' : '');
@@ -27,7 +25,6 @@ extension MoneyFormatting on Money {
   }
 }
 
-/// `+1.23%` / `-0.50%` / `0.00%`. Never prints a negative zero.
 String formatPercent(double value, {bool signed = true}) {
   final hundredths = (value * 100).round();
   final abs = hundredths.abs();

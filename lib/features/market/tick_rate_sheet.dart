@@ -8,7 +8,6 @@ import '../../core/widgets/screen_header.dart';
 import '../../data/market/market_feed.dart';
 import '../../data/market/stock_catalog.dart';
 
-/// Debug settings: mock-feed tick rate and account reset.
 Future<void> showTickRateSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,

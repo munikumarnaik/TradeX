@@ -1,7 +1,6 @@
 import '../../core/money.dart';
 import '../../domain/stock.dart';
 
-/// The ten tradable stocks used throughout the app.
 abstract final class StockCatalog {
   static const all = <Stock>[
     Stock(symbol: 'RELIANCE', name: 'Reliance Industries', basePrice: Money.rupees(2950)),

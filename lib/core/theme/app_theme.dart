@@ -12,7 +12,6 @@ abstract final class AppColors {
   static const gain = Color(0xFF2EE6A6);
   static const loss = Color(0xFFFF5C7A);
 
-  /// Gain / loss / neutral colour for a signed value.
   static Color forSign(int sign) => sign > 0
       ? gain
       : sign < 0
@@ -42,7 +41,6 @@ abstract final class AppColors {
 }
 
 abstract final class AppText {
-  /// Fixed-width digits so live numbers don't jitter horizontally.
   static const tabular = [FontFeature.tabularFigures()];
 
   static const price = TextStyle(

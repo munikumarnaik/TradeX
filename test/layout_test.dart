@@ -20,7 +20,7 @@ void main() {
   for (final textScale in [1.0, 1.4]) {
     testWidgets('every tab lays out cleanly on a phone (text ×$textScale)',
         (tester) async {
-      tester.view.physicalSize = const Size(1170, 2532); // 390×844 @3x
+      tester.view.physicalSize = const Size(1170, 2532);
       tester.view.devicePixelRatio = 3;
       tester.platformDispatcher.textScaleFactorTestValue = textScale;
       addTearDown(() {

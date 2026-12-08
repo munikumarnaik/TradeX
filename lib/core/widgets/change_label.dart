@@ -4,7 +4,6 @@ import '../formatters.dart';
 import '../money.dart';
 import '../theme/app_theme.dart';
 
-/// `▲ +12.35  +0.42%` coloured by direction.
 class ChangeLabel extends StatelessWidget {
   const ChangeLabel({
     super.key,

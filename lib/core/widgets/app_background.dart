@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// The app-wide backdrop: near-black with soft aurora glows. The glows sit in
-/// their own [RepaintBoundary], so they are painted once and cached while
-/// content above them animates.
 class AppBackground extends StatelessWidget {
   const AppBackground({super.key, required this.child});
 
@@ -68,7 +65,6 @@ class _Aurora extends StatelessWidget {
   }
 }
 
-/// Transparent scaffold on top of [AppBackground] for pushed routes.
 class AppScaffold extends StatelessWidget {
   const AppScaffold({super.key, required this.body, this.bottom});
 

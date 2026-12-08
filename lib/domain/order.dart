@@ -9,7 +9,6 @@ enum OrderSide {
   String get label => this == buy ? 'Buy' : 'Sell';
 }
 
-/// A filled market order.
 @immutable
 class Order {
   const Order({
@@ -26,7 +25,6 @@ class Order {
   final OrderSide side;
   final int quantity;
 
-  /// Execution price (LTP at the moment of submission).
   final Money price;
   final DateTime timestamp;
 
@@ -52,7 +50,6 @@ class Order {
       );
 }
 
-/// Outcome of trying to place an order: exactly one of [order] / [error].
 @immutable
 class OrderResult {
   const OrderResult.success(Order this.order) : error = null;

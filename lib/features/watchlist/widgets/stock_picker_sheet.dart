@@ -22,7 +22,6 @@ Future<void> showStockPicker(BuildContext context, {required String watchlistId}
   );
 }
 
-/// Lists the 10 available stocks; tapping a row adds / removes it instantly.
 class _StockPickerSheet extends StatelessWidget {
   const _StockPickerSheet({required this.watchlistId});
 

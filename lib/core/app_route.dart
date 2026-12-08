@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Pushes [page] with a soft fade + rise, used for the ticket flow.
 Route<T> riseRoute<T>(Widget page) {
   return PageRouteBuilder<T>(
     transitionDuration: const Duration(milliseconds: 460),

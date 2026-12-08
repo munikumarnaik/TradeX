@@ -18,8 +18,6 @@ import '../../domain/stock.dart';
 import '../ticket/order_ticket_screen.dart';
 import 'tick_rate_sheet.dart';
 
-/// Live market overview: a pulse card plus one card per stock. Each card
-/// listens only to its own quote, so a tick repaints a single card.
 class MarketScreen extends StatelessWidget {
   const MarketScreen({super.key});
 
@@ -147,7 +145,6 @@ class _PulsingDotState extends State<_PulsingDot>
   }
 }
 
-/// Breadth bar + top mover chips, driven by every quote.
 class _MarketPulse extends StatelessWidget {
   const _MarketPulse();
 
@@ -209,7 +206,6 @@ class _MarketPulse extends StatelessWidget {
     );
   }
 
-  /// Quote with the greatest % move in [direction] (1 = up, -1 = down).
   static Quote _best(List<Quote> quotes, int direction) {
     return quotes.reduce(
       (a, b) => a.changePercent * direction >= b.changePercent * direction ? a : b,

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Runs a repeating 0→1 animation and rebuilds [builder] each frame.
-/// Used for ambient motion (floating chips, pulsing rings).
 class LoopBuilder extends StatefulWidget {
   const LoopBuilder({
     super.key,

@@ -8,7 +8,6 @@ import 'package:trading_app/domain/order_validator.dart';
 void main() {
   group('Money', () {
     test('is exact where doubles drift', () {
-      // 0.1 + 0.2 != 0.3 in double arithmetic.
       const a = Money.fromPaise(10);
       const b = Money.fromPaise(20);
       expect(a + b, const Money.fromPaise(30));
@@ -45,22 +44,22 @@ void main() {
         quantity: 10,
         invested: Money.rupees(41000),
       );
-      h = h.bought(5, const Money.rupees(20750)); // 5 @ 4150
+      h = h.bought(5, const Money.rupees(20750));
       expect(h.quantity, 15);
       expect(h.invested, const Money.rupees(61750));
-      expect(h.averageCost, const Money.fromPaise(411667)); // 4116.666…
+      expect(h.averageCost, const Money.fromPaise(411667));
 
       final sold = h.sold(5)!;
       expect(sold.quantity, 10);
-      expect(sold.invested, const Money.fromPaise(4116667)); // 61,750.00 - 20,583.33
+      expect(sold.invested, const Money.fromPaise(4116667));
       expect(h.sold(15), isNull);
     });
 
     test('valuation and summary add up', () {
       const a = Holding(symbol: 'A', quantity: 10, invested: Money.rupees(1000));
       const b = Holding(symbol: 'B', quantity: 4, invested: Money.rupees(800));
-      final va = a.valueAt(const Money.rupees(110)); // +100
-      final vb = b.valueAt(const Money.rupees(190)); // -40
+      final va = a.valueAt(const Money.rupees(110));
+      final vb = b.valueAt(const Money.rupees(190));
       final summary = PortfolioSummary.of([va, vb]);
       expect(summary.pnl, va.pnl + vb.pnl);
       expect(summary.pnl, const Money.rupees(60));

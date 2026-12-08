@@ -9,8 +9,6 @@ import 'splash_screen.dart';
 
 enum _Stage { splash, onboarding, home }
 
-/// Decides what the user sees on launch: splash → (first run only)
-/// onboarding → app. Stages cross-fade.
 class AppGate extends StatefulWidget {
   const AppGate({
     super.key,

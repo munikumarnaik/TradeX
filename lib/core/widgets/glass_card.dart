@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'pressable.dart';
 
-/// Frosted-looking surface: a faint top-lit gradient with a hairline border.
-/// (No backdrop blur on purpose – these cards update live, and blur per card
-/// would cost frames.)
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -20,7 +17,6 @@ class GlassCard extends StatelessWidget {
   final double radius;
   final VoidCallback? onTap;
 
-  /// Optional colour wash (e.g. green/red for a moving stock).
   final Color? tint;
 
   @override

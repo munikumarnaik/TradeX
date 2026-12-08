@@ -4,7 +4,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../theme/app_theme.dart';
 import 'pressable.dart';
 
-/// Large screen title with optional subtitle and round glass action buttons.
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
     super.key,
@@ -54,7 +53,6 @@ class ScreenHeader extends StatelessWidget {
   }
 }
 
-/// Round frosted icon button.
 class GlassIconButton extends StatelessWidget {
   const GlassIconButton({
     super.key,

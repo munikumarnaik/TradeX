@@ -4,7 +4,6 @@ import '../core/formatters.dart';
 import '../core/money.dart';
 import 'order.dart';
 
-/// Result of validating the text typed into the quantity field.
 @immutable
 class QuantityInput {
   const QuantityInput.valid(int this.quantity) : error = null;
@@ -19,8 +18,6 @@ class QuantityInput {
   bool get isEmpty => quantity == null && error == null;
 }
 
-/// Pure, UI-free order rules shared by the ticket (live feedback) and the
-/// portfolio (authoritative check at submission time).
 abstract final class OrderValidator {
   static const maxQuantity = 100000;
 
@@ -48,8 +45,6 @@ abstract final class OrderValidator {
     return null;
   }
 
-  /// Checks an order against the wallet (buy) or the position (sell).
-  /// Returns a user-facing error, or `null` when the order may proceed.
   static String? checkCapacity({
     required OrderSide side,
     required String symbol,

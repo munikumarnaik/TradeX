@@ -11,11 +11,6 @@ import '../../../core/widgets/symbol_avatar.dart';
 import '../../../data/market/market_feed.dart';
 import '../../../domain/holding.dart';
 
-/// A holding with live LTP and P&L. Only the quote-dependent part listens to
-/// the feed, so a tick repaints this one card and nothing else.
-///
-/// Has a fixed height (see [heightFor]) so the list can animate rows to their
-/// new positions when the sort order changes.
 class HoldingRow extends StatelessWidget {
   const HoldingRow({
     super.key,
@@ -30,7 +25,6 @@ class HoldingRow extends StatelessWidget {
 
   static const baseHeight = 152.0;
 
-  /// Row height scaled for the user's text size setting.
   static double heightFor(BuildContext context) =>
       baseHeight * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.35);
 

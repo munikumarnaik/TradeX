@@ -319,8 +319,6 @@ class _WatchlistBody extends StatelessWidget {
         final symbol = watchlist.symbols[index];
         final heroTag = 'wl-${watchlist.id}-$symbol';
         return Padding(
-          // Keyed by watchlist + symbol: identity follows the stock, not the
-          // position, so reordering never rebinds a row to another price.
           key: ValueKey('${watchlist.id}/$symbol'),
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Dismissible(

@@ -32,9 +32,7 @@ class WatchlistController extends ChangeNotifier {
     notifyListeners();
   }
 
-  // ── Watchlist management ────────────────────────────────────────────────
 
-  /// Returns a user-facing error, or `null` if [raw] is an acceptable name.
   String? validateName(String raw, {String? excludingId}) {
     final name = raw.trim();
     if (name.isEmpty) return 'Enter a name';
@@ -47,7 +45,6 @@ class WatchlistController extends ChangeNotifier {
     return taken ? 'You already have a watchlist with this name' : null;
   }
 
-  /// Creates and selects a watchlist. Returns an error message on failure.
   String? create(String name) {
     final error = validateName(name);
     if (error != null) return error;
@@ -80,7 +77,6 @@ class WatchlistController extends ChangeNotifier {
     _commit();
   }
 
-  // ── Stocks within a watchlist ───────────────────────────────────────────
 
   bool contains(String id, String symbol) =>
       _watchlists.any((w) => w.id == id && w.symbols.contains(symbol));
@@ -93,8 +89,6 @@ class WatchlistController extends ChangeNotifier {
     _update(id, (w) => w.copyWith(symbols: [...w.symbols, symbol]));
   }
 
-  /// Removes [symbol] and returns the index it occupied (for undo), or
-  /// `null` if it wasn't there.
   int? removeSymbol(String id, String symbol) {
     int? index;
     _update(id, (w) {
@@ -114,8 +108,6 @@ class WatchlistController extends ChangeNotifier {
     });
   }
 
-  /// [newIndex] follows Flutter's `ReorderableListView.onReorder` contract
-  /// (the index *before* the dragged item is removed).
   void reorder(String id, int oldIndex, int newIndex) {
     _update(id, (w) {
       final symbols = [...w.symbols];
@@ -126,7 +118,6 @@ class WatchlistController extends ChangeNotifier {
     });
   }
 
-  // ── Internals ───────────────────────────────────────────────────────────
 
   void _update(String id, Watchlist Function(Watchlist) change) {
     final index = _watchlists.indexWhere((w) => w.id == id);

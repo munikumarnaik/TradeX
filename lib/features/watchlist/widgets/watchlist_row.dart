@@ -12,8 +12,6 @@ import '../../../core/widgets/symbol_avatar.dart';
 import '../../../data/market/market_feed.dart';
 import '../../../data/market/stock_catalog.dart';
 
-/// One stock in a watchlist: symbol, last price, change and change %.
-/// Price data is bound by [symbol] through [QuoteBuilder], never by index.
 class WatchlistRow extends StatelessWidget {
   const WatchlistRow({
     super.key,

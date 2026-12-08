@@ -11,7 +11,6 @@ class Watchlist {
   final String id;
   final String name;
 
-  /// Ordered; the order is the user's drag-and-drop order.
   final List<String> symbols;
 
   Watchlist copyWith({String? name, List<String>? symbols}) => Watchlist(

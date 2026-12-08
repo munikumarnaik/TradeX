@@ -2,9 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../core/money.dart';
 
-/// A position in one stock. Cost is tracked as the exact total [invested]
-/// amount; the average cost is derived, so repeated buys never accumulate
-/// rounding error.
 @immutable
 class Holding {
   const Holding({
@@ -25,8 +22,6 @@ class Holding {
         invested: invested + value,
       );
 
-  /// Returns the reduced holding, or `null` when nothing is left.
-  /// The cost basis shrinks proportionally, keeping average cost stable.
   Holding? sold(int quantity) {
     final remaining = this.quantity - quantity;
     if (remaining <= 0) return null;
@@ -52,7 +47,6 @@ class Holding {
       );
 }
 
-/// A [Holding] marked to a given last traded price.
 @immutable
 class HoldingValuation {
   const HoldingValuation(this.holding, this.ltp);
@@ -67,8 +61,6 @@ class HoldingValuation {
   double get pnlPercent => pnl.percentOf(invested);
 }
 
-/// Portfolio-level totals. Built from the very same valuations that rows
-/// display, so the header always equals the sum of the rows.
 @immutable
 class PortfolioSummary {
   const PortfolioSummary({required this.invested, required this.currentValue});

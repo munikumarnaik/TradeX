@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'pressable.dart';
 
-/// Primary call-to-action. The gradient cross-fades when it changes (e.g.
-/// Buy green ⇄ Sell red) and collapses to a muted style when disabled.
 class GradientButton extends StatelessWidget {
   const GradientButton({
     super.key,

@@ -3,9 +3,6 @@ import 'package:flutter/material.dart';
 import '../money.dart';
 import '../theme/app_theme.dart';
 
-/// Briefly tints its background green (price rose) or red (price fell)
-/// whenever [price] changes. Only this widget's own animation repaints; the
-/// [child] subtree is not rebuilt per animation frame.
 class PriceFlash extends StatefulWidget {
   const PriceFlash({
     super.key,
@@ -29,7 +26,7 @@ class _PriceFlashState extends State<PriceFlash>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 600),
-    value: 1, // Start fully faded: no flash on first build.
+    value: 1,
   );
   Color _flashColor = AppColors.gain;
 

@@ -35,19 +35,13 @@ class PortfolioController extends ChangeNotifier {
 
   Money get balance => _balance;
 
-  /// Holdings in the order they were first acquired.
   List<Holding> get holdings => UnmodifiableListView(_holdings.values);
 
-  /// Newest first.
   List<Order> get orders => UnmodifiableListView(_orders);
 
   Holding? holdingOf(String symbol) => _holdings[symbol];
   int heldQuantity(String symbol) => _holdings[symbol]?.quantity ?? 0;
 
-  /// Executes a market order at the LTP *at this instant*.
-  ///
-  /// The checks are repeated here – even though the ticket validates live –
-  /// because the price may have moved between the last frame and the tap.
   OrderResult placeOrder({
     required String symbol,
     required OrderSide side,
@@ -96,7 +90,6 @@ class PortfolioController extends ChangeNotifier {
     return OrderResult.success(order);
   }
 
-  /// Restores the starting balance and clears holdings and order history.
   Future<void> reset() async {
     _balance = initialBalance;
     _holdings.clear();

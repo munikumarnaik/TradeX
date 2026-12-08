@@ -16,7 +16,6 @@ class _PageData {
   final Widget illustration;
 }
 
-/// Three-page intro with parallax illustrations and a worm page indicator.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.onFinished});
 
@@ -163,10 +162,9 @@ class _Page extends StatelessWidget {
             children: [
               Expanded(
                 child: Transform.translate(
-                  offset: Offset(-delta * 140, 0), // Illustration moves faster…
+                  offset: Offset(-delta * 140, 0),
                   child: Transform.scale(
                     scale: 1 - delta.abs() * 0.15,
-                    // Scales down on short screens instead of overflowing.
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: SizedBox(
@@ -179,7 +177,7 @@ class _Page extends StatelessWidget {
                 ),
               ),
               Transform.translate(
-                offset: Offset(-delta * 50, 0), // …than the text.
+                offset: Offset(-delta * 50, 0),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(28, 8, 28, 0),
                   child: SizedBox(

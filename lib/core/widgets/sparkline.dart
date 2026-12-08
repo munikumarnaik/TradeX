@@ -2,8 +2,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-/// Smooth area chart of recent prices. [data] is the feed's live history list;
-/// [version] (e.g. the latest price) tells the painter when to repaint.
 class Sparkline extends StatelessWidget {
   const Sparkline({
     super.key,

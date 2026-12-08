@@ -4,7 +4,6 @@ import '../core/money.dart';
 
 enum PriceMove { up, down, flat }
 
-/// An immutable snapshot of one stock's market data.
 @immutable
 class Quote {
   const Quote({
@@ -16,11 +15,9 @@ class Quote {
 
   final String symbol;
 
-  /// Last traded price.
   final Money price;
   final Money previousClose;
 
-  /// Direction of the most recent tick.
   final PriceMove move;
 
   Money get change => price - previousClose;

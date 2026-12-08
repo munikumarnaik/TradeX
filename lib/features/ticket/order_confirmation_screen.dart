@@ -160,8 +160,6 @@ class _DetailRow extends StatelessWidget {
   }
 }
 
-/// Ring that draws itself, then a checkmark that strokes in, with a soft
-/// ripple radiating outward.
 class _SuccessBadge extends StatefulWidget {
   const _SuccessBadge({required this.color});
 
@@ -209,7 +207,6 @@ class _BadgePainter extends CustomPainter {
     final center = size.center(Offset.zero);
     const radius = 54.0;
 
-    // Ripple.
     final ripple = Curves.easeOut.transform(((t - 0.45) / 0.55).clamp(0.0, 1.0));
     if (ripple > 0) {
       canvas.drawCircle(
@@ -222,7 +219,6 @@ class _BadgePainter extends CustomPainter {
       );
     }
 
-    // Filled disc fades in with the ring.
     final fill = Curves.easeOut.transform((t / 0.5).clamp(0.0, 1.0));
     canvas.drawCircle(
       center,
@@ -233,7 +229,6 @@ class _BadgePainter extends CustomPainter {
         ).createShader(Rect.fromCircle(center: center, radius: radius)),
     );
 
-    // Ring sweep.
     final sweep = Curves.easeInOut.transform((t / 0.55).clamp(0.0, 1.0));
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
@@ -247,7 +242,6 @@ class _BadgePainter extends CustomPainter {
         ..color = color,
     );
 
-    // Check stroke.
     final draw = Curves.easeOut.transform(((t - 0.45) / 0.4).clamp(0.0, 1.0));
     if (draw > 0) {
       final check = Path()

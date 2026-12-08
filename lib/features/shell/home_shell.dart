@@ -9,9 +9,6 @@ import '../orders/orders_screen.dart';
 import '../watchlist/watchlist_screen.dart';
 import 'floating_nav_bar.dart';
 
-/// App frame: aurora backdrop, the visible tab, and the floating dock.
-/// Only the visible tab is built, so hidden tabs never spend frames on ticks;
-/// scroll positions survive via PageStorage.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 

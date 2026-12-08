@@ -7,16 +7,6 @@ import '../../core/money.dart';
 import '../../domain/quote.dart';
 import '../../domain/stock.dart';
 
-/// Mock market-data feed and the **single source of price data** for the app.
-///
-/// Every stock owns one [ValueNotifier]<[Quote]>. Widgets listen to just the
-/// notifier of the symbol they display, so a tick rebuilds only the cells
-/// showing that symbol – the same notifier is shared by every screen, which
-/// is why two watchlists holding the same stock always agree.
-///
-/// Ticks are produced from a fixed 20 ms cadence using a time-based budget
-/// (`ticks owed = rate × stocks × elapsed`), so the configured rate holds
-/// even if the timer fires late, and high rates cost one timer, not hundreds.
 class MarketFeed {
   MarketFeed({
     required Iterable<Stock> stocks,
@@ -39,22 +29,19 @@ class MarketFeed {
 
   static const defaultTickRate = 2;
 
-  /// Rates offered by the debug sheet (ticks / second / stock).
   static const tickRatePresets = [1, 2, 5, 10, 20];
 
   static const _cadence = Duration(milliseconds: 20);
-  static const _maxCatchUp = 0.25; // seconds; avoids bursts after a stall.
-  static const _volatility = 0.0004; // ≈ 0.04 % per tick.
+  static const _maxCatchUp = 0.25;
+  static const _volatility = 0.0004;
   static const _meanReversion = 0.002;
-  static const _tickSizePaise = 5; // NSE tick size for equities: ₹0.05.
-  static const _circuitLimit = 0.10; // ±10 % band around previous close.
+  static const _tickSizePaise = 5;
+  static const _circuitLimit = 0.10;
   static const _historyLength = 40;
   static const _sampleEveryMs = 400;
 
-  /// Configurable emission rate, per stock, per second.
   final ValueNotifier<int> tickRate;
 
-  /// Ticks actually emitted during the last full second (all stocks).
   final ValueNotifier<int> measuredTicksPerSecond = ValueNotifier(0);
 
   final Random _random;
@@ -72,7 +59,6 @@ class MarketFeed {
 
   bool get isRunning => _emitTimer != null;
 
-  /// Live, shared quote for [symbol].
   ValueListenable<Quote> quoteOf(String symbol) {
     final notifier = _quotes[symbol];
     if (notifier == null) {
@@ -81,14 +67,10 @@ class MarketFeed {
     return notifier;
   }
 
-  /// Recent prices (paise), oldest first, for sparklines. This is the live
-  /// list – read it, don't mutate it. The last element tracks the LTP.
   List<int> historyOf(String symbol) => _history[symbol]!;
 
-  /// Current quote for [symbol] (use for one-off reads, e.g. at order time).
   Quote latest(String symbol) => quoteOf(symbol).value;
 
-  /// Forces a price. Test seam only.
   @visibleForTesting
   void debugSetPrice(String symbol, Money price) {
     final notifier = _quotes[symbol]!;
@@ -146,8 +128,6 @@ class MarketFeed {
     notifier.value = quote.ticked(next);
   }
 
-  /// Keeps the sparkline window: one sample per [_sampleEveryMs], with the
-  /// newest point always following the current price.
   void _record(String symbol, Money price) {
     final history = _history[symbol]!;
     final now = _clock.elapsedMilliseconds;
@@ -160,7 +140,6 @@ class MarketFeed {
     }
   }
 
-  /// Plausible backfill so charts aren't empty on launch; ends at [base].
   List<int> _seedHistory(Money base) {
     var price = base.paise.toDouble();
     final points = <int>[base.paise];
@@ -171,13 +150,10 @@ class MarketFeed {
     return points.reversed.toList();
   }
 
-  /// Mean-reverting random walk on a 5-paise grid, kept inside the circuit
-  /// band. Always moves by at least one tick so the UI visibly reacts.
   Money _nextPrice(Quote quote) {
     final current = quote.price.paise;
     final reference = quote.previousClose.paise;
 
-    // Sum of three uniforms ≈ a bell curve with σ ≈ 1 after scaling.
     final noise =
         (_random.nextDouble() + _random.nextDouble() + _random.nextDouble() - 1.5) * 2;
     final drift = (reference - current) * _meanReversion;

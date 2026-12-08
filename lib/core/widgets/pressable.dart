@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Tap target with a springy press-down scale and light haptic.
 class Pressable extends StatefulWidget {
   const Pressable({
     super.key,
