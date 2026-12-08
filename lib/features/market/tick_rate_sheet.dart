@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../application/portfolio_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/pressable.dart';
+import '../../core/widgets/screen_header.dart';
 import '../../data/market/market_feed.dart';
 import '../../data/market/stock_catalog.dart';
 
@@ -30,9 +31,20 @@ class _TickRateSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Feed speed',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Feed speed',
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+                    ),
+                  ),
+                  GlassIconButton(
+                    icon: Icons.close_rounded,
+                    tooltip: 'Close',
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
               ),
               const SizedBox(height: 4),
               Text(
