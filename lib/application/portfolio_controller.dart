@@ -10,8 +10,6 @@ import '../domain/holding.dart';
 import '../domain/order.dart';
 import '../domain/order_validator.dart';
 
-/// Owns the wallet, holdings and order history, and is the only place that
-/// executes orders.
 class PortfolioController extends ChangeNotifier {
   PortfolioController({
     required PortfolioRepository repository,

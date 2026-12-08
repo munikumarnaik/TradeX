@@ -1,4 +1,4 @@
-# Trading App
+# TradeX
 
 A Flutter trading app with a mock realtime market feed: **Watchlists**, **Live Market**, a **Buy/Sell ticket**, and **Holdings** with live P&L. No backend and no setup:
 
@@ -7,6 +7,38 @@ flutter pub get && flutter run
 ```
 
 Flutter stable (built and tested on 3.41). Dark, fintech-style UI. Tests: `flutter test` (25 tests) · lints: `flutter analyze` (clean).
+
+## Screenshots
+
+### Watchlist
+
+<img src="docs/screenshots/watchlist.jpg" width="280" alt="Watchlist screen">
+
+Multiple watchlists shown as tabs with their stock counts. Each row has the live price, the change against the previous close, a sparkline and a drag handle for reordering. **Add stocks** opens the stock picker, and the buttons at the top create a list or open the list options.
+
+### Live Market
+
+<img src="docs/screenshots/market.jpg" width="280" alt="Live market screen">
+
+A live card for each of the 10 stocks. The market breadth panel shows how many are up or down, with the top gainer and top loser. The button at the top right opens the feed speed settings.
+
+### Order Ticket
+
+<img src="docs/screenshots/order_ticket.png" width="280" alt="Buy and sell order ticket">
+
+Buy or sell at the market price. Enter a quantity, or use the ± buttons, the presets or **Max**. The order value and available balance are shown before you confirm.
+
+### Holdings
+
+<img src="docs/screenshots/holdings.jpg" width="280" alt="Holdings screen">
+
+Portfolio summary with current value, invested amount, total P&L, available cash and allocation. Each position shows quantity, average cost, last price and P&L, and can be sorted by P&L, symbol or value.
+
+### Orders
+
+<img src="docs/screenshots/orders.png" width="280" alt="Order history screen">
+
+History of buy and sell orders with quantity, price, total value and time, plus the current wallet balance.
 
 ## Features
 
