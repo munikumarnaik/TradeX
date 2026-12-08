@@ -24,41 +24,46 @@ class MarketScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-    return CustomScrollView(
-      key: const PageStorageKey('market-scroll'),
-      slivers: [
-        SliverToBoxAdapter(
-          child: ScreenHeader(
-            title: 'Market',
-            subtitle: const _LiveBadge(),
-            actions: [
-              GlassIconButton(
-                icon: Icons.tune_rounded,
-                tooltip: 'Feed settings',
-                onPressed: () => showTickRateSheet(context),
+    return Column(
+      children: [
+        ScreenHeader(
+          title: 'Market',
+          subtitle: const _LiveBadge(),
+          actions: [
+            GlassIconButton(
+              icon: Icons.tune_rounded,
+              tooltip: 'Feed settings',
+              onPressed: () => showTickRateSheet(context),
+            ),
+          ],
+        ),
+        Expanded(
+          child: CustomScrollView(
+            key: const PageStorageKey('market-scroll'),
+            slivers: [
+              const SliverToBoxAdapter(child: _MarketPulse()),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16, 4, 16, bottomInset + 24),
+                sliver: SliverGrid.builder(
+                  itemCount: StockCatalog.all.length,
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 260,
+                    mainAxisExtent: 172,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                  ),
+                  itemBuilder: (context, index) =>
+                      _MarketCard(stock: StockCatalog.all[index])
+                          .animate()
+                          .fadeIn(delay: (50 * (index % 6)).ms, duration: 400.ms)
+                          .scale(
+                            begin: const Offset(0.94, 0.94),
+                            curve: Curves.easeOutCubic,
+                            duration: 450.ms,
+                          ),
+                ),
               ),
             ],
-          ),
-        ),
-        const SliverToBoxAdapter(child: _MarketPulse()),
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, bottomInset + 24),
-          sliver: SliverGrid.builder(
-            itemCount: StockCatalog.all.length,
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 260,
-              mainAxisExtent: 172,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-            ),
-            itemBuilder: (context, index) => _MarketCard(stock: StockCatalog.all[index])
-                .animate()
-                .fadeIn(delay: (50 * (index % 6)).ms, duration: 400.ms)
-                .scale(
-                  begin: const Offset(0.94, 0.94),
-                  curve: Curves.easeOutCubic,
-                  duration: 450.ms,
-                ),
           ),
         ),
       ],
